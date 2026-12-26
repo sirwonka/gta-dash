@@ -1,0 +1,13 @@
+/node_modules/
+/dist/
+/.preview/
+/.ruff_cache/
+__pycache__/
+.tmp.driveupload/
+.tmp.drivedownload/
+.env*
+*.log
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db

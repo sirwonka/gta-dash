@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a091d">
+<meta name="description" content="Race five neon highways in GTA Dash, a free 3D rhythm racer by sirwonka.">
+<title>Play GTA Dash • Geometry Timed Acceleration</title>
+<link rel="canonical" href="https://sirwonka.github.io/gta-dash/play.html">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./game.css">
+<script type="module" src="./game.js"></script>
+</head>
+<body>
+<canvas id="world" aria-label="GTA Dash 3D race"></canvas>
+<div id="shade"></div>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+  <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.85 2.85 0 1 1 4.3 2.5q-1.5.7-1.5 2.3m0 2.7v.2"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 30 24"><path stroke-width="3.5" d="m4 4 8 8-8 8m11-16 8 8-8 8"/></symbol>
+  <symbol id="auto" viewBox="0 0 24 24"><path d="m3 11 2.5-6h13l2.5 6v7H3zM3 11h18M5 18v2m14-2v2M6 14h2m8 0h2M2 9h2m16 0h2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+</svg>
+
+<main id="lobby" hidden>
+  <header>
+    <div class="brand"><i class="stripes"></i> Sirwonka <span>Arcade</span></div>
+    <nav>
+      <button class="square" id="how" aria-label="How to play" title="How to play"><svg><use href="#question"/></svg></button>
+      <button class="square audio" aria-label="Mute audio" title="Mute audio"><svg><use href="#sound"/></svg></button>
+      <button class="square" id="screen" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg><use href="#full"/></svg></button>
+    </nav>
+  </header>
+  <section id="home">
+    <div id="title">
+      <h1>
+        <svg viewBox="0 0 520 246" role="img" aria-label="GTA Dash" fill-rule="evenodd">
+          <defs>
+            <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".64" stop-color="#fff"/><stop offset="1" stop-color="#dcd7ff"/></linearGradient>
+            <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff67c"/><stop offset=".53" stop-color="#ffcd28"/><stop offset="1" stop-color="#ff9418"/></linearGradient>
+            <g id="logo-gta"><path d="M99 5H216v32H116v48h59V72h-36V49h77v49l-19 18H76V27zM225 5h136v32h-47v79h-42V37h-47zM396 5h68l43 111h-45l-7-20h-58l-8 20h-45zm30 25-19 40h39l-14-40z"/>
+              <path d="M0 10h79L62 27H0l28-8zm8 34h55v17H-11l37-10zm-20 34h75v17H-29l43-10z"/></g>
+            <g id="logo-dash"><path d="M0 128h103l20 18v70l-23 22H0zm41 32v46h41v-46zM176 128h58l35 110h-42l-5-19h-53l-8 19h-38zm25 25-19 41h35l-11-41zM291 128h112v30h-91v11h74l16 16v35l-18 18H281l-8-30h92v-12h-72l-17-17v-32zM414 128h40v40h40v-40h41v110h-41v-41h-40v41h-40z"/></g>
+          </defs>
+          <g transform="translate(63,0) skewX(-15) scale(.85 1)">
+            <g stroke="#1b0a32" stroke-width="10" fill="#ad2353" transform="translate(0 6)"><use href="#logo-gta"/><use href="#logo-dash"/></g>
+            <use href="#logo-gta" fill="url(#chrome)"/><use href="#logo-dash" fill="url(#sun)"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="tagline">Geometry Timed Acceleration</div>
+    </div>
+    <div class="actions">
+      <button id="start" class="primary">Start Run<svg><use href="#arrow"/></svg></button>
+      <button id="garage"><svg><use href="#auto"/></svg>Garage</button>
+    </div>
+    <button class="mode" id="practice" aria-pressed="false"><i></i>Practice mode</button>
+  </section>
+  <section id="paint" hidden>
+    <div class="eyebrow">Garage / Interceptor</div>
+    <h2 id="paintName"></h2>
+    <div id="swatches"></div>
+    <p>Drag to rotate the car</p>
+    <button class="primary" id="done">Done <svg><use href="#arrow"/></svg></button>
+  </section>
+  <footer>
+    <div id="routes">
+      <button class="square flip" id="prev" aria-label="Previous route"><svg><use href="#next"/></svg></button>
+      <div id="route" aria-live="polite">
+        <small id="number"></small>
+        <strong id="name"></strong>
+        <span id="smallBest"></span>
+      </div>
+      <button class="square" id="nextRoute" aria-label="Next route"><svg><use href="#next"/></svg></button>
+      <div class="bpm"><svg><use href="#bars"/></svg><span id="bpm"></span></div>
+    </div>
+    <div id="record"><small>Personal best</small><strong id="best"></strong></div>
+  </footer>
+</main>
+
+<div id="hud" hidden>
+  <div class="top">
+    <div><small id="stageLabel"></small><strong id="routeName"></strong></div>
+    <div class="middle"><span id="heat"></span><div class="meter"><i id="progress"></i></div></div>
+    <div class="right"><span id="points"></span><button id="pauseRun" class="square" aria-label="Pause"><svg><use href="#pause"/></svg></button></div>
+  </div>
+  <div id="callout" role="status"></div>
+  <div id="dash">
+    <div><span id="health"></span><small>Armor</small></div>
+    <div id="keys"><kbd>A</kbd> <kbd>D</kbd> Steer <kbd>Space</kbd> Jump</div>
+    <div><strong id="speed"></strong> <small>km/h</small></div>
+  </div>
+  <div id="touch">
+    <button aria-label="Steer left" class="flip" id="left"><svg><use href="#next"/></svg></button>
+    <button aria-label="Steer right" id="right"><svg><use href="#next"/></svg></button>
+    <button id="jump">Jump</button>
+  </div>
+</div>
+<section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+  <div class="panel">
+    <small id="kicker"></small><h2 id="heading"></h2>
+    <div id="stats"></div>
+    <div id="instructions" hidden>
+      <p><b>Change lanes</b> Press A / D, use the arrow keys or tap the on-screen arrows. Acceleration is automatic.</p>
+      <p><b>Jump</b> Press Space, tap the road or use Jump to clear red spikes. Yellow arrows launch you automatically.</p>
+      <p><b>Collect</b> Follow the cyan diamonds. Every eight in a row raises your multiplier, up to 5×.</p>
+      <p><b>Survive</b> Dodge red walls and patrol cars. Three hits end a run. Practice restores you at checkpoints and leaves records untouched.</p>
+      <p><b>Pause</b> Press P or Esc. Press M to toggle audio.</p>
+    </div>
+    <div class="options">
+      <button id="mainAction" class="primary"></button>
+      <button id="retry">Restart</button>
+      <button id="exit">Menu</button>
+      <button class="square audio" aria-label="Mute audio"><svg><use href="#sound"/></svg></button>
+    </div>
+  </div>
+</section>
+<div id="boot" role="status">Starting engine…</div>
+<noscript>Enable JavaScript to play GTA Dash.</noscript>
+</body></html>
